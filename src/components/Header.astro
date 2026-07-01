@@ -1,0 +1,68 @@
+---
+import { SITE_TITLE } from '../consts';
+import { type Lang, aboutHref, homeHref, t } from '../i18n';
+import HeaderLink from './HeaderLink.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+	lang: Lang;
+	// Href for the current page in each language (for the switcher).
+	hrefs: Record<Lang, string>;
+}
+const { lang, hrefs } = Astro.props;
+---
+
+<header>
+	<nav>
+		<a class="brand" href={homeHref(lang)}>{SITE_TITLE}</a>
+		<div class="internal-links">
+			<HeaderLink href={homeHref(lang)}>{t(lang, 'nav.home')}</HeaderLink>
+			<HeaderLink href={aboutHref(lang)}>{t(lang, 'nav.about')}</HeaderLink>
+		</div>
+		<div class="tools">
+			<LanguageSwitcher current={lang} hrefs={hrefs} />
+			<ThemeToggle lang={lang} />
+		</div>
+	</nav>
+</header>
+<style>
+	header {
+		margin: 0;
+		padding: 0 1em;
+		border-bottom: 1px solid rgb(var(--gray-light));
+		background-color: rgb(var(--bg));
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		gap: 1em;
+		max-width: 960px;
+		margin: 0 auto;
+	}
+	.brand {
+		font-weight: 700;
+		font-size: 1.2em;
+		color: rgb(var(--black));
+		text-decoration: none;
+		padding: 0.8em 0;
+	}
+	.internal-links {
+		display: flex;
+		flex: 1;
+	}
+	.tools {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+	}
+	nav a {
+		padding: 1em 0.5em;
+		color: rgb(var(--black));
+		border-bottom: 3px solid transparent;
+		text-decoration: none;
+	}
+	nav .internal-links a.active {
+		border-bottom-color: var(--accent);
+	}
+</style>

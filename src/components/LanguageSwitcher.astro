@@ -1,0 +1,56 @@
+---
+import { type Lang, languages } from '../i18n';
+
+interface Props {
+	current: Lang;
+	// Href for the equivalent page in each language.
+	hrefs: Record<Lang, string>;
+}
+const { current, hrefs } = Astro.props;
+const order: Lang[] = ['en', 'no'];
+---
+
+<div class="lang-switcher">
+	{
+		order.map((l, i) => (
+			<>
+				{i > 0 && <span class="sep" aria-hidden="true">/</span>}
+				{l === current ? (
+					<span class="lang current" aria-current="true">
+						{l.toUpperCase()}
+					</span>
+				) : (
+					<a class="lang" href={hrefs[l]} lang={l} title={languages[l]}>
+						{l.toUpperCase()}
+					</a>
+				)}
+			</>
+		))
+	}
+</div>
+
+<style>
+	.lang-switcher {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+		font-size: 0.85em;
+	}
+	.lang {
+		padding: 0.2em 0.35em;
+		text-decoration: none;
+		color: rgb(var(--gray));
+		border-radius: 6px;
+	}
+	a.lang:hover {
+		color: rgb(var(--black));
+		background: rgb(var(--gray-light));
+	}
+	.lang.current {
+		color: rgb(var(--black));
+		font-weight: 700;
+	}
+	.sep {
+		color: rgb(var(--gray-light));
+	}
+</style>

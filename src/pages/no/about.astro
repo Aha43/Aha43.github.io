@@ -1,0 +1,35 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { AUTHOR, SITE_TITLE } from '../../consts';
+import { aboutHref, type Lang, t } from '../../i18n';
+
+const lang: Lang = 'no';
+const hrefs = { en: aboutHref('en'), no: aboutHref('no') };
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead
+			title={`${t(lang, 'nav.about')} — ${SITE_TITLE}`}
+			description={`Om ${AUTHOR} og denne bloggen.`}
+			lang={lang}
+			alternates={hrefs}
+		/>
+	</head>
+	<body>
+		<Header lang={lang} hrefs={hrefs} />
+		<main>
+			<h1>Om</h1>
+			<p>
+				Jeg er {AUTHOR}. Her tenker jeg høyt om kunstig intelligens — hva som skjer, hva det
+				betyr, og hvor det hele bærer. Langt format her; kortere betraktninger på sosiale medier
+				lenker tilbake til disse innleggene.
+			</p>
+			<p>Alle innlegg finnes på både norsk og engelsk.</p>
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>

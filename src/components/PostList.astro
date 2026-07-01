@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { type Lang, postHref, slugFromId } from '../i18n';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	lang: Lang;
+	posts: CollectionEntry<'blog'>[];
+}
+const { lang, posts } = Astro.props;
+---
+
+<ul class="post-list">
+	{
+		posts.map((post) => (
+			<li>
+				<a href={postHref(lang, slugFromId(post.id))}>
+					<h2 class="title">{post.data.title}</h2>
+				</a>
+				<p class="date">
+					<FormattedDate date={post.data.pubDate} lang={lang} />
+					{post.data.draft && <span class="draft-badge">draft</span>}
+				</p>
+				<p class="excerpt">{post.data.description}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.post-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.post-list li {
+		padding: 1.5em 0;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	.post-list li:last-child {
+		border-bottom: none;
+	}
+	.post-list a {
+		text-decoration: none;
+	}
+	.title {
+		margin: 0 0 0.2em 0;
+		font-size: 1.8em;
+		line-height: 1.15;
+		transition: color 0.15s ease;
+	}
+	.post-list a:hover .title {
+		color: var(--accent);
+	}
+	.date {
+		margin: 0 0 0.4em 0;
+		color: rgb(var(--gray));
+		font-size: 0.9em;
+	}
+	.draft-badge {
+		margin-left: 0.6em;
+		padding: 0.05em 0.5em;
+		border: 1px solid rgb(var(--gray));
+		border-radius: 999px;
+		font-size: 0.8em;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+	.excerpt {
+		margin: 0;
+		color: rgb(var(--gray-dark));
+	}
+</style>

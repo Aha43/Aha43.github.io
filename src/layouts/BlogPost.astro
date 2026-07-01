@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { type Lang, homeHref, otherLang, t } from '../i18n';
+
+type Props = CollectionEntry<'blog'>['data'] & {
+	lang: Lang;
+	// Href for this page in each language (used by header switcher + hreflang).
+	hrefs: Record<Lang, string>;
+	// Whether the same post exists in the other language.
+	hasOther: boolean;
+};
+
+const { title, description, pubDate, updatedDate, heroImage, lang, hrefs, hasOther } = Astro.props;
+const other = otherLang(lang);
+---
+
+<html lang={lang}>
+	<head>
+		<BaseHead title={title} description={description} lang={lang} image={heroImage} alternates={hrefs} />
+		<style>
+			main {
+				width: 100%;
+				max-width: 100%;
+				padding: 0;
+			}
+			.hero-image {
+				width: 100%;
+			}
+			.hero-image img {
+				display: block;
+				margin: 0 auto;
+				border-radius: 12px;
+				box-shadow: var(--box-shadow);
+			}
+			.prose {
+				width: 720px;
+				max-width: calc(100% - 2em);
+				margin: auto;
+				padding: 1em;
+				color: rgb(var(--gray-dark));
+			}
+			.title {
+				margin-bottom: 1em;
+				padding: 1em 0;
+				line-height: 1.1;
+			}
+			.title h1 {
+				margin: 0 0 0.4em 0;
+			}
+			.meta {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 0.75em;
+				margin-bottom: 0.5em;
+				color: rgb(var(--gray));
+				font-size: 0.95em;
+			}
+			.last-updated-on {
+				font-style: italic;
+			}
+			.read-other a {
+				color: rgb(var(--gray));
+				text-decoration: underline;
+			}
+			.read-other a:hover {
+				color: var(--accent);
+			}
+			.back {
+				display: inline-block;
+				margin: 2em 0 0;
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header lang={lang} hrefs={hrefs} />
+		<main>
+			<article>
+				<div class="prose">
+					<div class="title">
+						<h1>{title}</h1>
+						<div class="meta">
+							<FormattedDate date={pubDate} lang={lang} />
+							{
+								updatedDate && (
+									<span class="last-updated-on">
+										{t(lang, 'post.updated')} <FormattedDate date={updatedDate} lang={lang} />
+									</span>
+								)
+							}
+							{
+								hasOther && (
+									<span class="read-other">
+										<a href={hrefs[other]}>{t(lang, 'post.readOther')}</a>
+									</span>
+								)
+							}
+						</div>
+						<hr />
+					</div>
+					{
+						heroImage && (
+							<div class="hero-image">
+								<Image width={1020} height={510} src={heroImage} alt="" />
+							</div>
+						)
+					}
+					<slot />
+					<a class="back" href={homeHref(lang)}>{t(lang, 'post.back')}</a>
+				</div>
+			</article>
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>

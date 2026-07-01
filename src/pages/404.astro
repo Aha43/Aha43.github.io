@@ -1,0 +1,40 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import { homeHref, type Lang, t } from '../i18n';
+
+const lang: Lang = 'en';
+const hrefs = { en: homeHref('en'), no: homeHref('no') };
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead title={`404 — ${SITE_TITLE}`} description={t(lang, 'notfound.body')} lang={lang} />
+	</head>
+	<body>
+		<Header lang={lang} hrefs={hrefs} />
+		<main class="notfound">
+			<h1>404</h1>
+			<p>{t('en', 'notfound.body')} / {t('no', 'notfound.body')}</p>
+			<p>
+				<a href={homeHref('en')}>{t('en', 'notfound.home')}</a>
+				&nbsp;·&nbsp;
+				<a href={homeHref('no')}>{t('no', 'notfound.home')}</a>
+			</p>
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>
+
+<style>
+	.notfound {
+		text-align: center;
+	}
+	.notfound h1 {
+		font-size: 5em;
+		margin-bottom: 0.2em;
+	}
+</style>

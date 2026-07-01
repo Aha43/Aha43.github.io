@@ -1,0 +1,40 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPosts, homeHref, type Lang, t } from '../i18n';
+
+const lang: Lang = 'en';
+const posts = await getPosts(lang);
+const hrefs = { en: homeHref('en'), no: homeHref('no') };
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead
+			title={SITE_TITLE}
+			description={SITE_DESCRIPTION[lang]}
+			lang={lang}
+			alternates={hrefs}
+		/>
+	</head>
+	<body>
+		<Header lang={lang} hrefs={hrefs} />
+		<main>
+			<p class="tagline">{t(lang, 'home.tagline')}</p>
+			<PostList lang={lang} posts={posts} />
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>
+
+<style>
+	.tagline {
+		margin: 0 0 2em 0;
+		font-size: 1.25em;
+		color: rgb(var(--gray));
+	}
+</style>
